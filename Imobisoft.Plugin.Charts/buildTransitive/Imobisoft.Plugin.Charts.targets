@@ -1,0 +1,14 @@
+﻿<Project>
+	<Target Name="CopyChartsAppPlugins" AfterTargets="Build">
+		<ItemGroup>
+			<!-- Pick up all App_Plugins files from the package -->
+			<_PkgFiles Include="$(MSBuildThisFileDirectory)..\contentFiles\any\any\App_Plugins\**\*.*" />
+		</ItemGroup>
+
+		<!-- Copy them into the consuming project's App_Plugins -->
+		<Copy SourceFiles="@(_PkgFiles)"
+			  DestinationFiles="@(_PkgFiles->'$(MSBuildProjectDirectory)\App_Plugins\%(RecursiveDir)%(Filename)%(Extension)')"
+			  SkipUnchangedFiles="true"
+			  OverwriteReadOnlyFiles="true" />
+	</Target>
+</Project>

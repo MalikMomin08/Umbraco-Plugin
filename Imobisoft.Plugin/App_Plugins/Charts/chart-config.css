@@ -1,0 +1,29 @@
+﻿.mc-card {
+    padding: 12px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5
+}
+
+.mc-row {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px
+}
+
+.mc-ds-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.mc-ds {
+    display: grid;
+    grid-template-columns: 1fr 1fr 100px 40px;
+    gap: 8px;
+    align-items: center
+}
+
+textarea[readonly] {
+    font-family: ui-monospace,Menlo,Consolas,monospace
+}

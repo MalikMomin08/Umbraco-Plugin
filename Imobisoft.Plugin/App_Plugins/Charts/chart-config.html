@@ -1,0 +1,46 @@
+﻿<div ng-controller="Charts.ChartConfigController as vm" class="mc-card">
+    <div class="mc-row">
+        <label>Chart type</label>
+        <select ng-model="model.value.type">
+            <option value="bar">Bar</option>
+            <option value="line">Line</option>
+            <option value="pie">Pie</option>
+        </select>
+    </div>
+
+    <div class="mc-row">
+        <label>Title</label>
+        <input type="text" ng-model="model.value.title" placeholder="Sales by Month" />
+    </div>
+
+    <div class="mc-row">
+        <label>Labels (comma separated)</label>
+        <input type="text" ng-model="vm.labelsString" placeholder="Jan, Feb, Mar" />
+    </div>
+
+    <div class="mc-row">
+        <div class="mc-ds-header">
+            <label>Datasets</label>
+            <button type="button" class="btn" ng-click="vm.addDataset()">+ Add</button>
+        </div>
+
+        <div class="mc-ds" ng-repeat="ds in model.value.datasets track by $index">
+            <input type="text" ng-model="ds.label" placeholder="Dataset label" />
+            <input type="text"
+                   ng-model="ds.__values"
+                   ng-change="vm.setValuesString(ds, ds.__values)"
+                   ng-init="ds.__values = vm.valuesString(ds)"
+                   placeholder="10, 20, 30" />
+            <input type="color" ng-model="ds.backgroundColor" /> <!-- use backgroundColor -->
+            <button type="button" class="btn btn-danger" ng-click="vm.removeDataset($index)">×</button>
+        </div>
+    </div>
+
+    <div class="mc-row mc-options">
+        <label><input type="checkbox" ng-model="model.value.options.legend" /> Show legend</label>
+        <label><input type="checkbox" ng-model="model.value.options.grid" /> Show grid</label>
+    </div>
+
+    <umb-label for="preview" value="Preview JSON"></umb-label>
+    <textarea id="preview" readonly rows="8">{{ model.value | json }}</textarea>
+</div>

@@ -1,0 +1,20 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Charts.ChartConfig",
+      "name": "Chart Config",
+      "icon": "icon-chart",
+      "group": "lists",
+      "editor": {
+        "view": "/App_Plugins/Charts/chart-config.html",
+        "valueType": "JSON"
+      }
+    }
+  ],
+  "javascript": [
+    "/App_Plugins/Charts/chart-config.controller.js"
+  ],
+  "css": [
+    "/App_Plugins/Charts/chart-config.css"
+  ]
+}

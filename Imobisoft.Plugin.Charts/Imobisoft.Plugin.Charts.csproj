@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<IsPackable>true</IsPackable>
+		<PackageId>Imobisoft.Plugin.Charts</PackageId>
+		<Version>1.0.1</Version>
+		<Description>Chart Config property editor for Umbraco (copies to App_Plugins/MyCharts)</Description>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<Authors>Imobisoft</Authors>
+		<Company>Imobisoft</Company>
+		<!-- Pack as content-only -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+	</PropertyGroup>
+
+	<!-- Put your editor files under App_Plugins/MyCharts and pack them -->
+	<ItemGroup>
+		<Content Include="App_Plugins\**\*.*" Pack="true" PackagePath="contentFiles\any\any\App_Plugins\" />
+		<None Include="buildTransitive\Imobisoft.Plugin.Charts.targets" Pack="true" PackagePath="buildTransitive\" />
+	</ItemGroup>
+</Project>
